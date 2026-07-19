@@ -1,0 +1,80 @@
+:root {
+  color-scheme: light dark;
+  font-family: -apple-system, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+}
+
+body {
+  max-width: 720px;
+  margin: 40px auto;
+  padding: 0 20px;
+  line-height: 1.6;
+}
+
+h1 {
+  font-size: 1.4rem;
+}
+
+nav a {
+  margin-right: 12px;
+}
+
+.panel {
+  border: 1px solid #8884;
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin: 16px 0;
+}
+
+button {
+  font: inherit;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid #8884;
+  cursor: pointer;
+}
+
+input {
+  font: inherit;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #8884;
+}
+
+.log {
+  background: #0002;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: ui-monospace, monospace;
+  font-size: 0.82rem;
+  height: 220px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+.log .line {
+  border-bottom: 1px dashed #8882;
+  padding: 3px 0;
+}
+
+.spin {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: conic-gradient(#0e9c86, #fff0);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-family: ui-monospace, monospace;
+}
+
+.badge.ok { background: #0e9c8630; color: #0e9c86; }
+.badge.warn { background: #c9622a30; color: #c9622a; }

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Worker 兩部曲 Demo</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+  <h1>Web Worker 兩部曲 — 可執行 Demo</h1>
+  <p>對應簡報兩個部分，各自獨立的一頁。開發時用 <code>pnpm dev</code> 啟動後點下面連結。</p>
+
+  <div class="panel">
+    <h2>01 · Dedicated Worker</h2>
+    <p>主執行緒 vs Worker 排序大量資料，觀察 UI 會不會卡住。</p>
+    <a href="./dedicated/index.html">前往 Demo →</a>
+  </div>
+
+  <div class="panel">
+    <h2>02 · Service Worker</h2>
+    <p>註冊 SW 攔截 API 請求並快取，DevTools 切 Offline 觀察離線行為。<br>
+      <span class="badge warn">需要 HTTPS 或 localhost</span></p>
+    <a href="./service/index.html">前往 Demo →</a>
+  </div>
+</body>
+
+</html>

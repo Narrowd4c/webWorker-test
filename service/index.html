@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03 Service Worker</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+  <nav><a href="../index.html">← 回目錄</a></nav>
+  <h1>03 · Service Worker</h1>
+  <p>註冊後第一次 fetch 會打真的網路（cache miss），第二次同一個 URL 會直接吃 SW 快取（cache hit），
+    完全不打網路 —— 打開 DevTools → Network 面板可以直接觀察到差異。</p>
+  <p><span class="badge" id="sw-status">檢查中…</span></p>
+
+  <div class="panel">
+    <button id="fetch-btn">fetch 一次 API</button>
+    <button id="clear-btn">清空快取</button>
+    <button id="unregister-btn">unregister SW</button>
+  </div>
+
+  <div class="panel">
+    <h3 style="margin-top:0">離線測試步驟</h3>
+    <ol>
+      <li>先按一次「fetch 一次 API」讓它被快取</li>
+      <li>DevTools → Network 面板勾選 <code>Offline</code></li>
+      <li>再按一次「fetch 一次 API」，畫面仍然拿得到資料</li>
+    </ol>
+  </div>
+
+  <div class="panel">
+    <div class="log" id="log"></div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+
+</html>

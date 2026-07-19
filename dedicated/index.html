@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01 Dedicated Worker</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+  <nav><a href="../index.html">← 回目錄</a></nav>
+  <h1>01 · Dedicated Worker</h1>
+  <p>排序 300 萬筆亂數，分別在「主執行緒」、「Promise 包裝」與「Worker」執行，三顆按鈕現場對照。</p>
+  <p class="muted" style="max-width:64ch;">
+    Promise 解決的是「等待期間不卡住」，callback 執行時還是回到同一條主執行緒排隊；
+    Worker 才是真的另一條 OS thread，跟主執行緒同時跑。所以同步重運算包再多層 Promise 也一樣會卡。
+  </p>
+  <p class="badge warn" style="display:block; width:fit-content;">
+    右邊轉圈是 CSS <code>transform</code> 動畫，瀏覽器會丟給 compositor thread 跑，主執行緒卡住它也不會停——
+    真正能證明主執行緒有沒有被卡住的是旁邊那個 <code>requestAnimationFrame</code> 計數器，它的 callback 一定跑在主執行緒上。
+  </p>
+
+  <div class="panel" style="display:flex; justify-content:space-between; align-items:center; gap:20px;">
+    <div>
+      <button id="btn-main">在主執行緒排序（會卡住）</button>
+      <button id="btn-promise">用 Promise 包裝排序（一樣會卡）</button>
+      <button id="btn-worker">丟給 Worker 排序（不會卡）</button>
+      <button id="btn-cancel">terminate() 取消 worker</button>
+    </div>
+    <div style="display:flex; align-items:center; gap:16px;">
+      <div style="text-align:center;">
+        <div class="spin"></div>
+        <div class="badge">CSS transform</div>
+      </div>
+      <div style="text-align:center;">
+        <div id="rafCounter" style="font-family:ui-monospace,monospace; font-size:2rem; width:70px;">0</div>
+        <div class="badge">rAF 計數器</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="log" id="log"></div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+
+</html>
